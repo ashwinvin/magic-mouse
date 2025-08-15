@@ -1,4 +1,3 @@
-// #include "I2CDev.h"
 #include "MPU6050_6Axis_MotionApps20.h"
 
 MPU6050 mpu;
@@ -73,6 +72,8 @@ void setup()
     Serial.println(F("Device: DMP enabled and initialzed!"));
     DMPReady = true;
     packetSize = mpu.dmpGetFIFOPacketSize();
+    
+    Serial.println(F("Device: Starting data transmission"));
   }
 }
 
@@ -91,22 +92,13 @@ void loop()
 
     // The dot on the MPU chip was facing towards the user and on his left side.
     // Any change in the configuration will result in the interchange of roll and pitch.
-    // TODO: use range based approach so as to compensate for inaccuracy.
-    if (principal_vector[0] == 0){
-      Serial.print("[yaw]Centered ,");
-    } else if (principal_vector[0] > 0) {
-      Serial.print("Right, ");
-    } else{
-      Serial.print("Left ,");
-    }
 
-    if (principal_vector[2] == 0){
-      Serial.println("[roll]Centered");
-    } else if (principal_vector[2] < 0 ){
-      Serial.println("Up");
-    } else{
-      Serial.println("Down");
-    }
+    // Each packet starts with `>` and ends with `<`
 
+    Serial.print(">");
+    Serial.print(principal_vector[0]); // (-ve) Left - (+ve) Right movement (yaw)
+    Serial.print(",");
+    Serial.print(principal_vector[2] * -1); // (+ve) Up - (-ve) Down movement (roll in this case)
+    Serial.print("<");
   }
 }
