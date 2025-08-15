@@ -27,7 +27,9 @@
                 "F_CPU=16000000L",
                 "ARDUINO=10805",
                 "ARDUINO_AVR_UNO",
-                "ARDUINO_ARCH_AVR"
+                "ARDUINO_ARCH_AVR",
+                "CDC_ENABLED",
+                "USBCON"
             ]
         },
         {
